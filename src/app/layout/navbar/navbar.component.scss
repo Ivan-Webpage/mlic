@@ -45,8 +45,19 @@
   background-color: #555;
 }
 
+// mdb.scss 的 free/_dropdown.scss 對 .dropdown-menu 下了無條件的
+// `display: block; position: inherit;`（設計給 mdb 自己用 CDK Overlay
+// portal 出去的選單，跟原始 DOM 元素的顯示狀態無關），跟 ngbDropdown
+// 直接在原地 toggle `.show` class 的機制衝突，導致選單一直顯示、
+// 永遠收不回去。這裡把 Bootstrap 原本的 display:none / .show 行為
+// 加回來，蓋掉 mdb 那條規則。
 .dropdownbox {
+  display: none !important;
   padding: 0px 20px 10px 20px;
+
+  &.show {
+    display: block !important;
+  }
 }
 
 .dropdownbox li {
