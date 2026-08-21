@@ -54,6 +54,12 @@
 | `blog/online-class/online-class.component` | 線上課程單元頁：YouTube 內嵌影片 + 課程章節側欄 |
 | `makeMeta.ts` | 依頁面類型設定 `<title>` 與 SEO/OpenGraph/Twitter meta tag |
 
+## 已知陷阱：`mdb.scss` 跟 ng-bootstrap 元件的 CSS 衝突
+
+`styles.scss` 還在整包載入 mdb-angular-ui-kit 的 CSS（`mdb.scss`），純粹當框架樣式來源，但它裡面部分規則是設計給 mdb **自己的** Angular 元件（用 CDK Overlay 把選單「傳送」到 body 外層顯示）用的，跟後來換上的 `ng-bootstrap` 元件（直接在原地 DOM 上 toggle `.show` class 控制顯示）用的是不同機制。兩邊同時存在時，mdb 的規則可能用更晚的載入順序蓋掉 Bootstrap 慣例的 `display:none`/`.show{display:block}`，讓元件看起來「永遠展開、收不回去」。
+
+實際踩過一次：`navbar.component` 的下拉選單換成 `ngbDropdown` 後，`mdb.scss` 的 `free/_dropdown.scss` 對 `.dropdown-menu` 下的無條件 `display:block; position:inherit` 蓋掉了 `.show` 的切換，已在 [navbar.component.scss](../src/app/layout/navbar/navbar.component.scss) 用 `!important` 局部蓋回來修好（見檔案內的註解）。**之後如果再把其他 mdb 元件換成 ng-bootstrap（例如 modal、tooltip 之類），要留意同樣的 CSS 特異性衝突可能重演**，排查方向是先確認該元件的 `.show`/`display` 邏輯有沒有被 `mdb.scss` 的規則蓋掉。
+
 ## SSR / build 流程
 
 - `server.ts` 是 Express server，改用 `@angular/ssr`（Angular 17 之後內建，取代已停止維護的

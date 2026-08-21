@@ -26,7 +26,7 @@
   "previous": "4",                                              // 上一篇文章 id（字串）
   "next": "24",                                                 // 下一篇文章 id（部分早期文章沒有這個欄位）
   "time": "2021-05-03",                                         // 發布日期，article:published_time meta 用
-  "download": "",                                                // 附加下載連結，空字串＝不顯示下載按鈕
+  "download": "assets/downloads/googleNLP_Keyword.zip",          // 附加下載連結，空字串＝不顯示下載按鈕（見下方「課程程式碼下載」說明）
   "article_url": "assets/article/Chia Network奇亞幣挖礦！成為農夫詳細安裝教學.md", // 內文檔案路徑（注意：ArticleComponent 實際上是自己用 title 重組路徑，沒有直接讀這個欄位，見下方「已知不一致」）
   "video": ""                                                    // 線上課程單元才會用到，YouTube 網址
 }
@@ -57,6 +57,17 @@
 - `ArticleComponent` — 用 `postData_article`（路由 `:id`）去 `config['article'][id]` 撈 `title`/`cover-image`/`download`/`previous`/`next`，並把文章內文路徑組成 `'./assets/article/' + title + '.md'` 交給 `<markdown src>`
 - `OnlineClassComponent` — 用 `postData_classification` 撈 `config['class'][cls]`，取得章節結構與封面；用 `postData_article` 撈該單元的 `video` 網址
 - `makeMeta.ts` — 用 `postData_article` 撈 `title`/`tag`/`description`/`cover-image`/`time` 組 SEO/OG meta tag
+
+## 課程程式碼下載（2026-08-17 已改成站內託管）
+
+`download` 欄位原本大多指向 GitHub `Marketing-Live-in-Code` org 底下各課程 repo 的 `archive/refs/heads/main.zip` 自動打包連結。Ivan 考量「程式碼之後不太會再改動」且「避免 repo 被改名/刪除/轉 private 導致已賣出課程的下載連結悄悄失效」，決定改成把 zip 檔直接放進網站自己的 `src/assets/downloads/`，`download` 欄位改填站內相對路徑（如 `assets/downloads/googleNLP_Keyword.zip`）。
+
+- 已完成：94 筆 `download` 欄位（原本有填 GitHub 連結的全部）已批次下載並改寫成站內路徑，見 commit `aae986e`。`src/assets/downloads/` 一次性增加約 47MB，之後不會再長（程式碼不會再改動）。
+- 文章內文裡引用 GitHub README 當程式碼說明（`article_url` 欄位，見下）**沒有一併搬**，如果要完全不依賴外部 GitHub org，這部分理論上也要搬，目前還沒做。
+- **已知兩筆資料本身就有問題、這次遷移刻意沒有動、也還沒跟 Ivan 確認怎麼修**：
+  - id `3`（NLP part2）：`download` 欄位填的是 README.md 連結（`https://github.com/Marketing-Live-in-Code/googleNLP/raw/main/README.md`），不是 zip，看起來是舊資料本身的錯誤。
+  - id `27`（Spyder 安裝教學）：`download` 欄位填的是 `"2021-05-11"`，明顯是誤填了日期值，不是連結。
+  - 之後如果要新增課程程式碼下載，比照現有慣例：把 zip 放進 `src/assets/downloads/`，`download` 欄位填站內相對路徑，不要再指到 GitHub。
 
 ## 已知的資料一致性問題（重構前建議先處理或至少記錄）
 
