@@ -2638,6 +2638,25 @@
             "time": "2026-07-28",
             "download": "",
             "article_url": "",
+            "video": "",
+            "next": "140"
+        },
+        "140": {
+            "title": "用 AI 把社群內容產出流程自動化：從一個主題到 IG 圖文文案與 Threads 口語貼文",
+            "tag": [
+                "AI 社群文案",
+                "AI 自動化 社群經營",
+                "IG 圖文文案",
+                "Threads 貼文 文案",
+                "行銷自動化 工具"
+            ],
+            "description": "每天發文都要從零開始想文案？這篇整理一套不用寫程式的 AI 社群內容產出流程：先給 AI 一個主題，讓它產出 4-6 個重點、SEO 關鍵字與 TA 切角；再用同一份大綱，一次生出 IG 圖文文案與 Threads 口語貼文；最後由人工審稿把關，檢查有沒有誇大、名詞有沒有白話解釋。文中附指令範本與審稿清單，並白話說明 crew、agent 是什麼。AI 產草稿、人工把關，省下重複想的時間。",
+            "cover-image": "assets/images/article_cover/article-140.png",
+            "classification": "marketing",
+            "previous": "139",
+            "time": "2026-12-23",
+            "download": "",
+            "article_url": "",
             "video": ""
         }
     },
