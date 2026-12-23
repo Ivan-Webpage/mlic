@@ -71,6 +71,8 @@ export class ArticleComponent implements OnInit {
   reset() {
     // 內文路徑是用 title 現組出來的，config.json 裡的 article_url 欄位目前沒有被讀取
     this.article = './assets/article/' + this.config['article'][this.postData_article]['title'] + '.md';
+    // 先用 config 的標題，靜態 HTML 才會有 h1；內文載入後會換成 .md 的 # 標題（兩者規定一致）
+    this.article_title = this.config['article'][this.postData_article]['title'];
     this.cover = this.config['article'][this.postData_article]['cover-image'];
     this.urlDownload = this.config['article'][this.postData_article]['download'];
 

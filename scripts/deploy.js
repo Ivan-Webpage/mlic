@@ -35,6 +35,7 @@ try {
   run('npm run generate-sitemap');
   run('node scripts/generate-prerender-routes.js');
   run('npx ng run mlic:prerender --routes-file=prerender-routes.txt');
+  run('node scripts/check-prerender.js'); // 有文章沒正文就中止，不會推送
   run('node scripts/copy-404.js');
 
   console.log('\n=== 2) Push 原始碼到 origin main ===');

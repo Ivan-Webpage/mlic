@@ -8,7 +8,7 @@ npm run deploy
 
 這個指令（[`scripts/deploy.js`](../scripts/deploy.js)）依序做三件事：
 
-1. **產生路由清單 + prerender 所有頁面**：跑 `generate-sitemap`（更新 `sitemap.xml`）→ [`scripts/generate-prerender-routes.js`](../scripts/generate-prerender-routes.js)（依 `config.json` 產生一份純文字路由清單 `prerender-routes.txt`，一行一個路徑）→ `ng run mlic:prerender --routes-file=prerender-routes.txt`（會自動 build browser + server bundle，並把清單裡每個路由都渲染成 `dist/mlic/browser/<路由>/index.html` 這種實體靜態頁面）→ [`scripts/copy-404.js`](../scripts/copy-404.js)（額外把 `index.html` 複製一份成 `404.html`，當作沒被列進路由清單的網址的保險）
+1. **產生路由清單 + prerender 所有頁面**：跑 `generate-sitemap`（更新 `sitemap.xml`）→ [`scripts/generate-prerender-routes.js`](../scripts/generate-prerender-routes.js)（依 `config.json` 產生一份純文字路由清單 `prerender-routes.txt`，一行一個路徑）→ `ng run mlic:prerender --routes-file=prerender-routes.txt`（會自動 build browser + server bundle，並把清單裡每個路由都渲染成 `dist/mlic/browser/<路由>/index.html` 這種實體靜態頁面）→ [`scripts/copy-404.js`](../scripts/copy-404.js)（額外把 `index.html` 複製一份成 `404.html`，當作沒被列進路由清單的網址的保險）。中間會跑 [`scripts/check-prerender.js`](../scripts/check-prerender.js)，只要有文章的靜態頁沒有正文（例如 `.md` 檔名與 `title` 不一致）就中止，不會推送
 2. `git push origin HEAD:main`——把目前分支（本地是 `master`）的內容推到遠端的 `main` 分支
 3. `npx gh-pages -d dist/mlic/browser`——用 [`gh-pages`](https://www.npmjs.com/package/gh-pages) 套件把 `dist/mlic/browser` 的內容發布到 `gh-pages` 分支（這個套件會自己管理 `gh-pages` 分支的 commit/force-push，不會動到 `main` 分支的歷史）
 

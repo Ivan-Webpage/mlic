@@ -87,7 +87,7 @@
 ## 內容渲染細節（重要，影響 SSR/靜態化決策）
 
 - `config.json` 用標準 ES `import config from '....config.json'` 讀取（`tsconfig.json` 開了 `resolveJsonModule`）→ **build time 就打包進 JS**，改了要重新 build。
-- 文章 `.md` 內文用 `<markdown src="{{article}}">`（ngx-markdown）→ **runtime 用 HTTP GET 抓檔案**（瀏覽器端用 fetch，SSR 端則是 `MarkdownModule.forRoot({ loader: HttpClient })` 在 Node 端發 request）。也就是說即使是 SSR，渲染文章內文仍然要對外（或對自己）發一次 HTTP request 抓 `.md` 檔，不是純記憶體操作。
+- 文章 `.md` 內文用 `<markdown src="{{article}}">`（ngx-markdown）→ 瀏覽器端在 **runtime 用 HTTP GET 抓檔案**；prerender／SSR 端則由 [`server-article.interceptor.ts`](../src/app/server-article.interceptor.ts) 直接讀 `dist/mlic/browser/assets/article/` 的檔案。2026-12-23 之前 server 端也發 HTTP request，但 prerender 沒有網站可連，請求會靜默失敗，導致所有靜態頁都沒有正文。
 - 圖片一律用相對路徑字串（如 `assets/images/article_cover/xxx.jpg`），由瀏覽器直接當靜態資源請求，跟後端無關。
 - SEO meta（`<title>`、OG/Twitter tag、`<link rel="canonical">`、文章頁 JSON-LD）都由 [`makeMeta.ts`](../src/app/makeMeta.ts) 透過 `DOCUMENT`/`Title`/`Meta` 這幾個 Angular 抽象操作，在瀏覽器和 SSR（Node）端都能正確運作、且都會反映在初始 HTML 裡（已用 `curl` 對 SSR build 的輸出實測驗證過）。
 - **文章目錄自動產生跟圖片客製化是靠覆寫 `ngx-markdown` 的 `MarkdownService.renderer`
