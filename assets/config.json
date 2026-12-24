@@ -2657,6 +2657,25 @@
             "time": "2026-12-23",
             "download": "",
             "article_url": "",
+            "video": "",
+            "next": "141"
+        },
+        "141": {
+            "title": "AI 行銷自動化新手入門：用 5 個免費就能起步的工具把「一週發 2 篇」的流程跑順",
+            "tag": [
+                "AI 行銷自動化",
+                "AI 行銷工具",
+                "社群小編 AI 工具",
+                "IG 排程工具",
+                "內容日曆"
+            ],
+            "description": "一個人顧 IG、Threads、FB，最花時間的不是寫文案，是「想選題」跟「記得發」。這篇先把內容產出拆成六個環節，再對應 5 個免費或低價的 AI 工具：ChatGPT／Claude 當策略腦產選題、Canva 固定圖卡模板、Buffer／Metricool 一週排一次、Meta Insights 與 GA4 只看 3 個數字、Notion 做內容日曆看板。先把「一週 2 篇」跑完一輪。",
+            "cover-image": "assets/images/article_cover/article-141.png",
+            "classification": "marketing",
+            "previous": "140",
+            "time": "2026-12-24",
+            "download": "",
+            "article_url": "",
             "video": ""
         }
     },
