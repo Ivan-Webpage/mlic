@@ -87,7 +87,10 @@ function deploy() {
   run('npm run generate-sitemap');
   run('node scripts/generate-prerender-routes.js');
   run('npx ng build', buildEnv);
-  run('npx ng run mlic:server', buildEnv);
+  // server bundle 只給 prerender 用、不會部署到 gh-pages，所以關掉最佳化（terser JavaScript
+  // optimizer）與 source map：功能完全相同，但少掉 optimizer worker 的記憶體峰值（在 1.5GB
+  // cgroup 裡 production 最佳化單獨就會被 OOM kill），建置也比較快。
+  run('npx ng run mlic:server --optimization=false --source-map=false', buildEnv);
   run('node scripts/prerender.js', buildEnv);
   run('node scripts/check-prerender.js'); // 有文章沒正文就中止，不會推送
   run('node scripts/copy-404.js');
